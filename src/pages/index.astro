@@ -1,3 +1,36 @@
 ---
-return Astro.redirect('/es');
+/* Esta página detecta el idioma del nvegador de usuario y lo lleva a la página de su idioma. Por defecto es el español. */
+
 ---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    
+    <meta http-equiv="refresh" content="0;url=/es/" />
+
+    <script is:inline>
+        // Detectar el idioma del navegador
+        var userLang = navigator.language || navigator.userLanguage; 
+        var target = '/es/'; // Idioma por defecto
+
+        // Lógica simple de detección
+        if (userLang.startsWith('ca')) {
+            target = '/ca/';
+        } else if (userLang.startsWith('en')) {
+            target = '/en/';
+        } else if (userLang.startsWith('zh')) {
+            target = '/zh/';
+        }
+        // Si es español o cualquier otro, se queda en /es/ (definido arriba)
+
+        // Redirigir reemplazando el historial (para que el botón 'atrás' no se rompa)
+        window.location.replace(target);
+    </script>
+</head>
+<body>
+    </body>
+</html>
