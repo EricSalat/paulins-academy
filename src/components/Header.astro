@@ -1,0 +1,234 @@
+---
+/* src/components/Header.astro */
+const { lang } = Astro.props;
+
+const t = {
+  es: { bio: "Biografía", services: "Servicios", reviews: "Reseñas", contact: "Contacto" },
+  ca: { bio: "Biografia", services: "Serveis", reviews: "Ressenyes", contact: "Contacte" },
+  en: { bio: "Bio", services: "Services", reviews: "Reviews", contact: "Contact" },
+  zh: { bio: "简介", services: "课程", reviews: "评价", contact: "联系" }
+};
+
+const text = t[lang] || t.es;
+---
+
+<header class="site-header">
+  <div class="container">
+    
+    <a href={`/${lang}`} class="logo">
+      Paulin's <span class="highlight">Academy</span>
+    </a>
+
+    <button id="menu-toggle" class="mobile-menu-btn" aria-label="Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav id="nav-menu" class="nav-menu">
+      <ul class="nav-links">
+        <li><a href={`/${lang}/#bio`} class="menu-link">{text.bio}</a></li>
+        <li><a href={`/${lang}/services`} class="menu-link">{text.services}</a></li>
+        <li><a href={`/${lang}/#reviews`} class="menu-link">{text.reviews}</a></li>
+        <li><a href={`/${lang}/#contact`} class="btn-contact menu-link">{text.contact}</a></li>
+      </ul>
+
+      <span class="divider desktop-only">|</span>
+
+      <div class="lang-switcher">
+        <a href="/es" class={lang === 'es' ? 'active' : ''}>ES</a>
+        <a href="/ca" class={lang === 'ca' ? 'active' : ''}>CA</a>
+        <a href="/en" class={lang === 'en' ? 'active' : ''}>EN</a>
+        <a href="/zh" class={lang === 'zh' ? 'active' : ''}>中</a>
+      </div>
+    </nav>
+
+  </div>
+</header>
+
+<style>
+  /* --- Estilos Base --- */
+  .site-header {
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--foreground);
+    white-space: nowrap;
+    z-index: 1001; /* Logo por encima del menú desplegado */
+  }
+
+  .highlight { color: var(--primary); }
+
+  /* Navegación Desktop */
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn-contact {
+    background-color: var(--primary);
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+  }
+  .btn-contact:hover { background-color: var(--primary-600); }
+
+  .divider { color: var(--border); }
+
+  .lang-switcher {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .lang-switcher a {
+    text-decoration: none;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    padding: 2px 4px;
+  }
+  .lang-switcher a:hover { color: var(--foreground); }
+  .lang-switcher a.active { color: var(--primary); pointer-events: none; }
+
+  /* Botón Hamburguesa */
+  .mobile-menu-btn {
+    display: none; /* Oculto en PC */
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001; /* Por encima del menú desplegado */
+    padding: 5px;
+  }
+
+  .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--foreground);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* --- RESPONSIVE MOBILE --- */
+  @media (max-width: 900px) {
+    .mobile-menu-btn {
+      display: flex;
+    }
+
+    .desktop-only {
+      display: none;
+    }
+
+    .nav-menu {
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background-color: var(--background); /* Fondo sólido */
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+      gap: 2rem;
+      
+      /* Animación de entrada */
+      transform: translateY(-150%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 999;
+    }
+
+    /* Cuando tiene la clase 'active', se muestra */
+    .nav-menu.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .nav-links {
+      flex-direction: column;
+      gap: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Animación de cruz en el botón */
+    .mobile-menu-btn.active .bar:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .mobile-menu-btn.active .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-menu-btn.active .bar:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const menuLinks = document.querySelectorAll('.menu-link');
+
+    if (menuBtn && navMenu) {
+      // Toggle menú al hacer click en el botón
+      menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      // Cerrar menú al hacer click en un enlace
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menuBtn.classList.remove('active');
+          navMenu.classList.remove('active');
+        });
+      });
+    }
+  });
+</script>

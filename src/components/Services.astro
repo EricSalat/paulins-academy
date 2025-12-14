@@ -1,0 +1,271 @@
+---
+/* src/components/HomeServices.astro */
+const { lang = "es" } = Astro.props;
+
+const t = {
+  es: {
+    title: "Mis Especialidades",
+    cta: "Saber más",
+    english: {
+      title: "Clases de Inglés",
+      points: [
+        "Refuerzo escolar y preparación de exámenes",
+        "Inglés de negocios y profesional",
+        "Entrenamiento de conversación y fluidez"
+      ]
+    },
+    chinese: {
+      title: "Clases de Chino",
+      points: [
+        "Preparación exámenes oficiales (HSK/YCT)",
+        "Chino para negocios y viajes",
+        "Iniciación y niveles avanzados"
+      ]
+    }
+  },
+  ca: {
+    title: "Les meves Especialitats",
+    cta: "Saber-ne més",
+    english: {
+      title: "Classes d'Anglès",
+      points: [
+        "Reforç escolar i preparació d'exàmens",
+        "Anglès de negocis i professional",
+        "Entrenament de conversa i fluïdesa"
+      ]
+    },
+    chinese: {
+      title: "Classes de Xinès",
+      points: [
+        "Preparació exàmens oficials (HSK/YCT)",
+        "Xinès per a negocis i viatges",
+        "Iniciació i nivells avançats"
+      ]
+    }
+  },
+  en: {
+    title: "My Specialties",
+    cta: "Learn more",
+    english: {
+      title: "English Classes",
+      points: [
+        "School support & Exam preparation",
+        "Business & Professional English",
+        "Speaking & Fluency training"
+      ]
+    },
+    chinese: {
+      title: "Chinese Classes",
+      points: [
+        "Official Exam Prep (HSK/YCT)",
+        "Chinese for Business & Travel",
+        "Beginner to Advanced levels"
+      ]
+    }
+  },
+  zh: {
+    title: "课程概览",
+    cta: "了解更多",
+    english: {
+      title: "英语课程",
+      points: [
+        "中小学辅导与考试准备",
+        "商务与职业英语",
+        "口语流利度训练"
+      ]
+    },
+    chinese: {
+      title: "中文课程",
+      points: [
+        "官方考试辅导 (HSK/YCT)",
+        "商务与旅游中文",
+        "从零基础到高级水平"
+      ]
+    }
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section class="home-services">
+  <div class="container">
+    
+    <div class="section-header">
+      <h2>{text.title}</h2>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="cards-wrapper">
+      
+      <div class="service-teaser card-english">
+        <div class="content-top">
+          <h3>🇬🇧 {text.english.title}</h3>
+          <ul>
+            {text.english.points.map(point => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+        <a href={`/${lang}/services`} class="btn-more">{text.cta} →</a>
+      </div>
+
+      <div class="service-teaser card-chinese">
+        <div class="content-top">
+          <h3>🇨🇳 {text.chinese.title}</h3>
+          <ul>
+            {text.chinese.points.map(point => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </div>
+        <a href={`/${lang}/services`} class="btn-more white-btn">{text.cta} →</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .home-services {
+    padding: 5rem 0;
+    background-color: var(--background);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Header Sección */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Grid */
+  .cards-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Tarjetas */
+  .service-teaser {
+    padding: 3rem 2.5rem;
+    border-radius: var(--radius);
+    color: white;
+    display: flex; /* Flexbox para empujar el botón al fondo */
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    min-height: 350px; /* Altura mínima para que queden iguales */
+  }
+
+  .service-teaser:hover {
+    transform: translateY(-5px);
+  }
+
+  .service-teaser h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+  }
+
+  .service-teaser ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+  }
+
+  .service-teaser li {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: normal;
+    gap: 0.5rem;
+  }
+
+  .service-teaser li::before {
+    content: "•"; /* Bullet point */
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  /* Colores Específicos */
+  .card-english {
+    background-color: var(--gray-800); /* Gris oscuro */
+  }
+
+  .card-chinese {
+    background-color: var(--primary-700); /* Rojo corporativo */
+  }
+
+  /* Botones */
+  .btn-more {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  /* Botón para la tarjeta oscura */
+  .card-english .btn-more {
+    background-color: white;
+    color: var(--gray-900);
+  }
+  .card-english .btn-more:hover {
+    background-color: var(--gray-200);
+  }
+
+  /* Botón para la tarjeta roja */
+  .white-btn {
+    background-color: white;
+    color: var(--primary);
+  }
+  .white-btn:hover {
+    background-color: var(--primary-50); /* Un blanco un poco rojizo */
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 768px) {
+    .cards-wrapper {
+      grid-template-columns: 1fr; /* Una columna */
+    }
+    .service-teaser {
+      padding: 2rem;
+      min-height: auto;
+    }
+    
+    .service-teaser h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+  }
+
+    /* AÑADIDO: Centrar solo el botón en móvil */
+    .btn-more {
+      align-self: center;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Biography from '../../components/Biography.astro';
+import Services from '../../components/Services.astro';
+import Reviews from '../../components/Reviews.astro';
+import Contact from '../../components/Contact.astro';
+
+const LANG = "zh";
+---
+
+<Layout title="Paulin's Academy" lang={LANG}>
+	<main style="text-align: center;">
+		<Hero lang={LANG} />
+		<Biography lang={LANG} />
+		<Services lang={LANG} />
+		<Reviews lang={LANG} />
+		<Contact lang={LANG} />
+	</main>
+</Layout>

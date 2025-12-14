@@ -1,0 +1,38 @@
+---
+/* src/components/Footer.astro */
+const { lang } = Astro.props;
+const year = new Date().getFullYear(); // Año automático
+
+const t = {
+  es: "Todos los derechos reservados.",
+  ca: "Tots els drets reservats.",
+  en: "All rights reserved.",
+  zh: "保留所有权利。"
+};
+
+const rightsText = t[lang] || t.es;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Po Ying &copy; {year}. {rightsText}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 2rem 0;
+    text-align: center;
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    margin-top: auto; /* Empuja el footer al fondo si hay poco contenido */
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+</style>

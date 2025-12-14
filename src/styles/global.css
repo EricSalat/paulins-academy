@@ -1,0 +1,143 @@
+/* src/styles/global.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* TU PALETA DE COLORES */
+:root {
+  --radius: 0.5rem;
+
+  --primary: #e5151a;
+  --primary-50: #ffab89;
+  --primary-100: #ff9072;
+  --primary-200: #ff765b;
+  --primary-300: #ff5a45;
+  --primary-400: #ff3d2f;
+  --primary-500: #e5151a;
+  --primary-600: #c70003;
+  --primary-700: #aa0000;
+  --primary-800: #8e0000;
+  --primary-900: #730000;
+
+  --gray: #857a7a;
+  --gray-50: #fafafa;
+  --gray-100: #f3f2f2;
+  --gray-200: #e7e4e4;
+  --gray-300: #cecaca;
+  --gray-400: #b6afaf;
+  --gray-500: #857a7a;
+  --gray-600: #6a6262;
+  --gray-700: #504949;
+  --gray-800: #353131;
+  --gray-900: #1b1818;
+
+  --border: #e7e4e4;
+  --input: #e7e4e4;
+  --ring: #ff765b;
+  --background: #ffffff;
+  --foreground: #1b1818;
+  --muted: #f3f2f2;
+  --muted-foreground: #857a7a;
+  --accent: #f3f2f2;
+  --accent-foreground: #730000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #1b1818;
+  --popover: #ffffff;
+  --popover-foreground: #1b1818;
+}
+
+[data-theme="dark"] {
+  --primary: #ff3d2f;
+  --primary-50: #730000;
+  --primary-100: #8e0000;
+  --primary-200: #aa0000;
+  --primary-300: #c70003;
+  --primary-400: #e5151a;
+  --primary-500: #ff3d2f;
+  --primary-600: #ff5a45;
+  --primary-700: #ff765b;
+  --primary-800: #ff9072;
+  --primary-900: #ffab89;
+
+  --gray: #b6afaf;
+  --gray-50: #1b1818;
+  --gray-100: #353131;
+  --gray-200: #504949;
+  --gray-300: #6a6262;
+  --gray-400: #857a7a;
+  --gray-500: #b6afaf;
+  --gray-600: #cecaca;
+  --gray-700: #e7e4e4;
+  --gray-800: #f3f2f2;
+  --gray-900: #fafafa;
+
+  --border: #f3f2f2;
+  --input: #f3f2f2;
+  --ring: #ff9072;
+  --background: #fafafa;
+  --foreground: #1b1818;
+  --muted: #f3f2f2;
+  --muted-foreground: #857a7a;
+  --accent: #f3f2f2;
+  --accent-foreground: #8e0000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --card: #fafafa;
+  --card-foreground: #1b1818;
+  --popover: #fafafa;
+  --popover-foreground: #1b1818;
+}
+
+h1 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  /* font-style: normal; */
+}
+
+h2 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  /* font-style: normal; */
+}
+
+h3 {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: normal;
+}
+
+p, a {
+  font-family: "Roboto", Arial, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+}
+
+span, ul {
+  font-family: "Roboto", Arial, sans-serif;
+}
+

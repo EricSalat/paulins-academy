@@ -1,0 +1,137 @@
+---
+const { lang } = Astro.props;
+
+/* Textos traducidos */
+const t = {
+  es: {
+    title: "Sobre mí",
+    p1: "¡Hola! Soy Paulin. Soy profesora nativa con más de 20 años de experiencia enseñando idiomas.",
+    p2: "Mi pasión es conectar culturas a través del lenguaje. Me especializo en enseñar chino a hispanohablantes e inglés a estudiantes chinos, adaptando mi metodología a las necesidades específicas de cada alumno.",
+    p3: "Ofrezco un trato cercano y personalizado, ya sea en mi estudio en Vilafranca del Penedès o a través de internet.",
+    stats: ["+20 Años de experiencia", "Nativa", "Vilafranca del Penedès"]
+  },
+  ca: {
+    title: "Qui soc",
+    p1: "Hola! Soc la Paulin. Soc professora nativa amb més de 20 anys d'experiència ensenyant idiomes.",
+    p2: "La meva passió és connectar cultures a través del llenguatge. M'especialitzo en ensenyar xinès a hispanoparlants i anglès a estudiants xinesos, adaptant la meva metodologia a les necessitats de cada alumne.",
+    p3: "Ofereixo un tracte proper i personalitzat, ja sigui al meu estudi a Vilafranca del Penedès o a través d'internet.",
+    stats: ["+20 Anys d'experiència", "Nativa", "Vilafranca del Penedès"]
+  },
+  en: {
+    title: "About Me",
+    p1: "Hello! I'm Paulin. I am a native teacher with over 20 years of experience teaching languages.",
+    p2: "My passion is connecting cultures through language. I specialize in teaching Chinese to Spanish speakers and English to Chinese students, adapting my methodology to each student's needs.",
+    p3: "I offer a close and personalized approach, whether at my studio in Vilafranca del Penedès or online.",
+    stats: ["+20 Years Exp.", "Native Speaker", "Vilafranca del Penedès"]
+  },
+  zh: {
+    title: "关于我",
+    p1: "你好！我是 Paulin。我是一位拥有20多年语言教学经验的母语老师。",
+    p2: "我的热情在于通过语言连接不同的文化。我专注于向讲西班牙语的学生教授中文，以及向中国学生教授英文，并根据每个学生的需求调整我的教学方法。",
+    p3: "无论是在 Vilafranca del Penedès 的工作室还是在线课程，我都提供亲切且个性化的教学服务。",
+    stats: ["20+ 年教学经验", "母语教学", "Vilafranca del Penedès"]
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section id="bio" class="bio-section">
+  <div class="container">
+    
+    <div class="bio-header">
+      <h2>{text.title}</h2>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="bio-content">
+      <p>{text.p1}</p>
+      <p>{text.p2}</p>
+      <p>{text.p3}</p>
+    </div>
+
+    <div class="stats-grid">
+      {text.stats.map((stat) => (
+        <div class="stat-card">
+          <span class="check-icon">✓</span>
+          <span class="stat-text">{stat}</span>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .bio-section {
+    padding: 5rem 0;
+    background-color: var(--background);
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  /* Encabezado de sección */
+  .bio-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-200);
+    margin: 0 auto 2rem auto;
+    border-radius: 2px;
+  }
+
+  /* Texto */
+  .bio-content p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--gray-700);
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tarjetas de datos clave */
+  .stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background-color: var(--gray-50);
+    border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--foreground);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .check-icon {
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  @media (max-width: 768px) {
+    .bio-header h2 {
+      font-size: 2rem;
+    }
+    .stats-grid {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+</style>

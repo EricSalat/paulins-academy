@@ -1,0 +1,179 @@
+---
+import profilePic from '../assets/po-ying.png';
+
+const { lang } = Astro.props;
+
+/* Textos traducidos */
+const t = {
+  es: {
+    title: "Aprende Chino e Inglés con una Experta Nativa",
+    subtitle: "Más de 20 años de experiencia enseñando. Clases presenciales en Vilafranca del Penedès o clases Online para todo el mundo.",
+    cta: "Reservar mi clase"
+  },
+  ca: {
+    title: "Aprèn Xinès i Anglès amb una Experta Nativa",
+    subtitle: "Més de 20 anys d'experiència ensenyant. Classes presencials a Vilafranca del Penedès o classes Online per a tothom.",
+    cta: "Reservar la meva classe"
+  },
+  en: {
+    title: "Learn Chinese and English with a Native Expert",
+    subtitle: "Over 20 years of teaching experience. In-person classes in Vilafranca del Penedès or Online classes worldwide.",
+    cta: "Book my class"
+  },
+  zh: {
+    title: "跟随母语专家学习中文和英文",
+    subtitle: "拥有20多年的教学经验。提供 Vilafranca del Penedès 的线下面授课程，以及面向全球的在线课程。",
+    cta: "预约课程"
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section class="hero-section">
+  <div class="container">
+    
+    <div class="hero-content">
+      <h1>{text.title}</h1>
+      <p>{text.subtitle}</p>
+      <a href="#contact" class="cta-button">{text.cta}</a>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img 
+        src={profilePic.src} 
+        alt="Paulin Teacher" 
+        class="profile-pic"
+      />
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding: 4rem 0 5rem 0;
+    background-color: var(--background);
+    background: linear-gradient(to bottom, var(--gray-50), var(--background));
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* PC: Texto izq, Foto der */
+    align-items: center;
+    gap: 4rem;
+  }
+
+  /* --- Textos --- */
+
+  .hero-content {
+    text-align: left;      
+  }
+  .hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+  }
+
+  .hero-content p {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: 0; 
+    margin-right: 0;
+    border-left: 5px solid var(--primary);
+    padding-left: 1.2rem; 
+  }
+
+  /* Botón */
+  .cta-button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: background-color 0.2s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(229, 21, 26, 0.3);
+  }
+
+  .cta-button:hover {
+    background-color: var(--primary-600);
+    transform: translateY(-2px);
+  }
+
+  /* --- Imagen Circular --- */
+  .hero-image-wrapper {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Círculo decorativo naranja/rojo detrás */
+  .hero-image-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    /* background-color: var(--primary-100); */
+    border-radius: 50%;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  .profile-pic {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --- Responsive Móvil --- */
+  @media (max-width: 900px) {
+    .container {
+      grid-template-columns: 1fr; /* Una columna */
+      /* Si quieres mantener el diseño alineado a la izquierda también en móvil, 
+         quita o comenta la siguiente línea: */
+      text-align: center;
+      gap: 2rem;
+    }
+
+    /* CAMBIO CLAVE: Mover la imagen arriba */
+    .hero-image-wrapper {
+      order: -1; /* Pone este elemento primero en el orden visual */
+      margin-bottom: 1rem; /* Un poco de aire extra debajo de la foto */
+    }
+
+    .hero-image-wrapper::before {
+        width: 320px;
+        height: 320px;
+    }
+
+    .profile-pic {
+      width: 300px;
+      height: 300px;
+    }
+
+    /* Ajustes opcionales si quieres que el texto se vea bien en móvil */
+    .hero-content h1 {
+        font-size: 2.5rem; /* Ajustar tamaño título móvil */
+    }
+  }
+</style>

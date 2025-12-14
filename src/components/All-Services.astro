@@ -1,0 +1,574 @@
+---
+/* src/components/Services.astro */
+const { lang } = Astro.props;
+
+const t = {
+  en: {
+    mainHeading: "Learn to Speak, Pass Exams, and Practice Anytime",
+    intro: "My teaching focuses on real-life daily interaction, so after lessons, students can truly speak and use the language. I also offer exam preparation with a unique methodology, helping students pass exams in a short time. With full offline support—including language practice via WhatsApp, audio responses, and writing correction—learning doesn’t stop in class.",
+    locationsTitle: "Service Area:",
+    locations: ["Online", "Barcelona", "Penedès Area", "Vilanova", "Sitges"],
+    
+    sectionEnglish: "English Training",
+    englishCards: [
+      {
+        title: "Exam Preparation",
+        items: [
+          "<strong>Cambridge & IELTS:</strong> Focused support (B2-C1). Intensive training on strategies to pass in a short period.",
+          "<strong>Spain (Bachillerato & Selectividad):</strong> Research-based approach to improve significantly in a short time.",
+          "<strong>Hong Kong (P4 - University):</strong> Comprehensive support including HKDSE prep."
+        ]
+      },
+      {
+        title: "Business English",
+        items: [
+          "Tailor-made for specialized industries (Trading, Medical, Sales).",
+          "Focus on professional communication, presentations, and workplace fluency."
+        ]
+      },
+      {
+        title: "Speaking Training",
+        items: [
+          "Personalized sessions with instant feedback on mistakes.",
+          "Tailor-made program to improve fluency rapidly and see fast results."
+        ]
+      },
+      {
+        title: "Reading & Writing",
+        items: [
+          "Academic/Professional comprehension and composition.",
+          "Comparisons with mother tongue included. Process is fun, flexible, and creative."
+        ]
+      }
+    ],
+
+    sectionChinese: "Chinese Learning",
+    chineseIntro: "Teaches language and culture from a Western perspective. Practical info for living and traveling in China.",
+    chineseCards: [
+      {
+        title: "HKDSE Exam Prep",
+        items: [
+          "All Levels: Beginner to Advanced.",
+          "Use of past papers and unique exam skills.",
+          "Offline training for the speaking component."
+        ]
+      },
+      {
+        title: "Business Chinese",
+        items: [
+          "Professional language skills and workplace etiquette.",
+          "Cultural guidance to navigate Chinese work environments."
+        ]
+      },
+      {
+        title: "Speaking Skills",
+        items: [
+          "Practical, flexible, and enjoyable lessons for conversational fluency."
+        ]
+      },
+      {
+        title: "Reading & Writing",
+        items: [
+          "Academic and practical skills for daily life and travel.",
+          "Self-created methodology to learn characters efficiently."
+        ]
+      }
+    ],
+
+    kidsTitle: "For Kids! Language with Piano, Arts & Games",
+    kidsContent: [
+      "Creative, immersive approach combining language skills with music, arts, and interactive games.",
+      "Trained in <strong>Helen Doron methodology</strong> and skilled in designing games and improvisational interactions.",
+      "<strong>Goal:</strong> Help children fall in love with English or Chinese while learning naturally and joyfully."
+    ]
+  },
+
+  es: {
+    mainHeading: "Aprende a Hablar, Aprueba Exámenes y Practica Siempre",
+    intro: "Mi enseñanza se centra en la interacción real diaria, para que los alumnos puedan hablar y usar el idioma de verdad. Ofrezco preparación de exámenes con una metodología única y soporte offline completo (WhatsApp, audios, correcciones), para que el aprendizaje no termine en clase.",
+    locationsTitle: "Zona de Servicio:",
+    locations: ["Online", "Barcelona", "Zona Penedès", "Vilanova", "Sitges"],
+    
+    sectionEnglish: "Formación en Inglés",
+    englishCards: [
+      {
+        title: "Preparación de Exámenes",
+        items: [
+          "<strong>Cambridge & IELTS:</strong> Apoyo B2-C1. Entrenamiento intensivo y estrategias para aprobar rápido.",
+          "<strong>España (Bachillerato y Selectividad):</strong> Enfoque basado en investigación para mejorar significativamente en poco tiempo.",
+          "<strong>Hong Kong (P4 - Universidad):</strong> Apoyo integral incluyendo preparación HKDSE."
+        ]
+      },
+      {
+        title: "Inglés de Negocios",
+        items: [
+          "A medida para industrias especializadas (Comercio, Medicina, Ventas).",
+          "Foco en comunicación profesional, presentaciones y fluidez laboral."
+        ]
+      },
+      {
+        title: "Entrenamiento de Speaking",
+        items: [
+          "Sesiones personalizadas con feedback instantáneo.",
+          "Programa a medida para mejorar la fluidez y ver resultados rápidos."
+        ]
+      },
+      {
+        title: "Lectura y Escritura",
+        items: [
+          "Comprensión y composición académica/profesional.",
+          "Comparaciones con la lengua materna. Proceso divertido y creativo."
+        ]
+      }
+    ],
+
+    sectionChinese: "Aprendizaje de Chino",
+    chineseIntro: "Enseñanza del idioma y cultura desde una perspectiva occidental. Información práctica para vivir y viajar por China.",
+    chineseCards: [
+      {
+        title: "Preparación Examen HKDSE",
+        items: [
+          "Todos los niveles: Principiante a Avanzado.",
+          "Uso de exámenes anteriores y habilidades únicas.",
+          "Entrenamiento offline para el componente oral."
+        ]
+      },
+      {
+        title: "Chino de Negocios",
+        items: [
+          "Habilidades profesionales y etiqueta laboral.",
+          "Guía cultural para navegar entornos de trabajo chinos."
+        ]
+      },
+      {
+        title: "Habilidades de Speaking",
+        items: [
+          "Lecciones prácticas, flexibles y agradables para la fluidez conversacional."
+        ]
+      },
+      {
+        title: "Lectura y Escritura",
+        items: [
+          "Habilidades académicas y prácticas para la vida diaria.",
+          "Metodología propia para aprender caracteres de forma eficiente."
+        ]
+      }
+    ],
+
+    kidsTitle: "¡Para Niños! Idiomas con Piano, Arte y Juegos",
+    kidsContent: [
+      "Enfoque creativo e inmersivo combinando idiomas con música, arte y juegos interactivos.",
+      "Formada en la <strong>metodología Helen Doron</strong> y experta en diseño de juegos e improvisación.",
+      "<strong>Objetivo:</strong> Ayudar a los niños a enamorarse del inglés o chino aprendiendo de forma natural."
+    ]
+  },
+  
+  ca: {
+    mainHeading: "Aprèn a Parlar, Aprova Exàmens i Practica Sempre",
+    intro: "El meu ensenyament es centra en la interacció real diària. Ofereixo preparació d'exàmens amb una metodologia única i suport offline complet (WhatsApp, àudios, correccions), perquè l'aprenentatge no s'acabi a classe.",
+    locationsTitle: "Zona de Servei:",
+    locations: ["Online", "Barcelona", "Zona Penedès", "Vilanova", "Sitges"],
+    
+    sectionEnglish: "Formació en Anglès",
+    englishCards: [
+      {
+        title: "Preparació d'Exàmens",
+        items: [
+          "<strong>Cambridge & IELTS:</strong> Suport B2-C1. Entrenament intensiu i estratègies per aprovar ràpid.",
+          "<strong>Espanya (Batxillerat i Selectivitat):</strong> Enfocament basat en investigació per millorar significativament en poc temps.",
+          "<strong>Hong Kong (P4 - Universitat):</strong> Suport integral incloent preparació HKDSE."
+        ]
+      },
+      {
+        title: "Anglès de Negocis",
+        items: [
+          "A mida per a indústries especialitzades (Comerç, Medicina, Vendes).",
+          "Focus en comunicació professional i fluïdesa laboral."
+        ]
+      },
+      {
+        title: "Entrenament de Speaking",
+        items: [
+          "Sessions personalitzades amb feedback instantani.",
+          "Programa a mida per millorar la fluïdesa i veure resultats ràpids."
+        ]
+      },
+      {
+        title: "Lectura i Escriptura",
+        items: [
+          "Comprensió i composició acadèmica/professional.",
+          "Comparacions amb la llengua materna. Procés divertit i creatiu."
+        ]
+      }
+    ],
+
+    sectionChinese: "Aprenentatge de Xinès",
+    chineseIntro: "Ensenyament de l'idioma i cultura des d'una perspectiva occidental. Informació pràctica per viure i viatjar per la Xina.",
+    chineseCards: [
+      {
+        title: "Preparació Examen HKDSE",
+        items: [
+          "Tots els nivells: Principiant a Avançat.",
+          "Ús d'exàmens anteriors i habilitats úniques.",
+          "Entrenament offline per al component oral."
+        ]
+      },
+      {
+        title: "Xinès de Negocis",
+        items: [
+          "Habilitats professionals i etiqueta laboral.",
+          "Guia cultural per navegar entorns de treball xinesos."
+        ]
+      },
+      {
+        title: "Habilitats de Speaking",
+        items: [
+          "Lliçons pràctiques, flexibles i agradables per a la fluïdesa conversacional."
+        ]
+      },
+      {
+        title: "Lectura i Escriptura",
+        items: [
+          "Habilitats acadèmiques i pràctiques per a la vida diària.",
+          "Metodologia pròpia per aprendre caràcters de forma eficient."
+        ]
+      }
+    ],
+
+    kidsTitle: "Per a Nens! Idiomes amb Piano, Art i Jocs",
+    kidsContent: [
+      "Enfocament creatiu i immersiu combinant idiomes amb música, art i jocs interactius.",
+      "Formada en la <strong>metodologia Helen Doron</strong> i experta en disseny de jocs i improvisació.",
+      "<strong>Objectiu:</strong> Ajudar els nens a enamorar-se de l'anglès o xinès aprenent de forma natural."
+    ]
+  },
+
+  zh: {
+    mainHeading: "学会开口说，顺利通过考试，随时随地练习",
+    intro: "我的教学侧重于现实生活中的日常互动。我还提供独特的考试辅导方法，帮助学生在短时间内通过考试。提供全面的线下支持——包括通过 WhatsApp 进行语言练习、语音回复和作文批改——学习不仅限于课堂。",
+    locationsTitle: "服务区域:",
+    locations: ["线上 Online", "Barcelona", "Penedès Area", "Vilanova", "Sitges"],
+    
+    sectionEnglish: "英语培训",
+    englishCards: [
+      {
+        title: "考试辅导",
+        items: [
+          "<strong>Cambridge & IELTS:</strong> 针对 B2-C1 考试的强化训练。",
+          "<strong>西班牙 (Bachillerato & Selectividad):</strong> 针对性策略帮助学生在短时间内显著提高。",
+          "<strong>香港 (P4 - 大学):</strong> 全面学术支持及 HKDSE 备考。"
+        ]
+      },
+      {
+        title: "商务英语",
+        items: [
+          "针对特定行业（贸易、医疗、销售等）量身定制。",
+          "专注于职场沟通、演讲和流利度。"
+        ]
+      },
+      {
+        title: "口语训练",
+        items: [
+          "个性化课程，即时纠正错误。",
+          "量身定制的计划，快速提高流利度。"
+        ]
+      },
+      {
+        title: "阅读与写作",
+        items: [
+          "学术和职业理解与写作。",
+          "包含与母语的对比教学。过程有趣且富有创意。"
+        ]
+      }
+    ],
+
+    sectionChinese: "中文教学",
+    chineseIntro: "从西方视角教授语言和中国文化。提供在中国学习、生活和旅行的实用信息。",
+    chineseCards: [
+      {
+        title: "HKDSE 考试辅导",
+        items: [
+          "所有级别：从初学者到高级。",
+          "使用过往试卷和独特的应试技巧。",
+          "针对口语部分的线下训练。"
+        ]
+      },
+      {
+        title: "商务中文",
+        items: [
+          "专业语言技能和职场礼仪。",
+          "中国工作环境的文化指导。"
+        ]
+      },
+      {
+        title: "口语技能",
+        items: [
+          "实用、灵活且愉快的会话流利度课程。"
+        ]
+      },
+      {
+        title: "阅读与写作",
+        items: [
+          "日常生活和旅行的学术及实用技能。",
+          "自创的高效识字方法。"
+        ]
+      }
+    ],
+
+    kidsTitle: "少儿课程！钢琴/手工/游戏学语言",
+    kidsContent: [
+      "结合音乐、艺术和互动游戏的创造性沉浸式教学。",
+      "受过 <strong>Helen Doron 教学法</strong> 培训，擅长设计游戏和即兴互动。",
+      "<strong>目标：</strong> 帮助孩子们在自然快乐的学习中爱上英语或中文。"
+    ]
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section id="services" class="services-section">
+  <div class="container">
+    
+    <div class="main-header">
+      <h2>{text.mainHeading}</h2>
+      <p class="intro-text">{text.intro}</p>
+      
+      <div class="locations-bar">
+        <span class="loc-title">{text.locationsTitle}</span>
+        <div class="loc-list">
+          {text.locations.map(loc => (
+            <span class="badge">{loc}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <div class="language-block">
+      <h3 class="lang-title text-english">🇬🇧 {text.sectionEnglish}</h3>
+      <div class="cards-grid">
+        {text.englishCards.map(card => (
+          <div class="service-card">
+            <h4>{card.title}</h4>
+            <ul>
+              {card.items.map(item => (
+                <li set:html={item}></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="language-block">
+      <h3 class="lang-title text-chinese">🇨🇳 {text.sectionChinese}</h3>
+      <p class="block-intro">{text.chineseIntro}</p>
+      <div class="cards-grid">
+        {text.chineseCards.map(card => (
+          <div class="service-card">
+            <h4>{card.title}</h4>
+            <ul>
+              {card.items.map(item => (
+                <li set:html={item}></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="kids-highlight">
+      <div class="kids-content">
+        <h3>🎨 🎹 {text.kidsTitle}</h3>
+        <ul>
+          {text.kidsContent.map(item => (
+            <li set:html={item}></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .services-section {
+    padding: 5rem 0;
+    background-color: var(--gray-50);
+  }
+
+  .container {
+    max-width: 1100px; /* Un poco más ancho para las grids */
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* --- Encabezado --- */
+  .main-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+  }
+
+  .main-header h2 {
+    font-size: 2.5rem;
+    color: var(--foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .intro-text {
+    font-size: 1.15rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* Ubicaciones */
+  .locations-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+
+  .loc-title {
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .loc-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    background-color: var(--gray-100);
+    color: var(--foreground);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .divider-line {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border);
+    margin: 4rem 0;
+  }
+
+  /* --- Bloques de Idioma --- */
+  .language-block {
+    margin-bottom: 4rem;
+  }
+
+  .lang-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+  }
+  
+  /* Colores para títulos */
+  .text-chinese { color: var(--primary); }
+  .text-english { color: var(--gray-800); }
+
+  .block-intro {
+    font-size: 1.1rem;
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+    max-width: 700px;
+  }
+
+  /* Grid de Tarjetas */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-color: var(--primary-200);
+  }
+
+  .service-card h4 {
+    color: var(--primary-800); /* Rojo oscuro para subtítulos */
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .service-card ul {
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+
+  .service-card li {
+    margin-bottom: 0.75rem;
+    color: var(--gray-700);
+    line-height: 1.5;
+    font-size: 0.95rem;
+  }
+
+  /* --- Sección Kids Destacada --- */
+  .kids-highlight {
+    background: linear-gradient(135deg, var(--primary-50), white);
+    border: 2px dashed var(--primary-200);
+    border-radius: var(--radius);
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .kids-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .kids-content h3 {
+    font-size: 2rem;
+    color: var(--primary-700);
+    margin-bottom: 1.5rem;
+  }
+
+  .kids-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .kids-content li {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--foreground);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main-header h2 { font-size: 2rem; }
+    .locations-bar { flex-direction: column; text-align: center; }
+    .kids-highlight { padding: 1.5rem; }
+  }
+</style>

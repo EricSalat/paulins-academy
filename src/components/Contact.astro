@@ -1,0 +1,186 @@
+---
+/* src/components/Contact.astro */
+const { lang } = Astro.props;
+
+/* --- CONFIGURACIÓN DE CONTACTO --- */
+const EMAIL = "birdheadnorth@gmail.com";
+const PHONE = "34631008271"; // Pon el número real aquí (sin espacios ni +) para el enlace de WhatsApp
+const PHONE_DISPLAY = "+34 631 00 82 71"; // Cómo se ve el número en la pantalla
+
+const t = {
+  es: {
+    title: "Contacto",
+    subtitle: "Si quieres más información o reservar clases, escríbeme.",
+    emailLabel: "Envíame un correo",
+    whatsappLabel: "Chat en WhatsApp"
+  },
+  ca: {
+    title: "Contacte",
+    subtitle: "Si vols més informació o reservar classes, escriu-me.",
+    emailLabel: "Envia'm un correu",
+    whatsappLabel: "Xat a WhatsApp"
+  },
+  en: {
+    title: "Contact",
+    subtitle: "If you want more information or to book a class, get in touch.",
+    emailLabel: "Send me an email",
+    whatsappLabel: "Chat on WhatsApp"
+  },
+  zh: {
+    title: "联系方式",
+    subtitle: "如果您想了解更多信息或预约课程，请随时联系我。",
+    emailLabel: "发送邮件",
+    whatsappLabel: "WhatsApp 聊天"
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section id="contact" class="contact-section">
+  <div class="container">
+    
+    <div class="contact-header">
+      <h2>{text.title}</h2>
+      <p>{text.subtitle}</p>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      
+      <a href={`mailto:${EMAIL}`} class="contact-card email-card">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <h3>Email</h3>
+        <span class="contact-detail">{EMAIL}</span>
+        <span class="cta-link">{text.emailLabel} &rarr;</span>
+      </a>
+
+      <a href={`https://wa.me/${PHONE}`} target="_blank" rel="noopener noreferrer" class="contact-card whatsapp-card">
+        <div class="icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16.95 14.4a12.88 12.88 0 0 0-2-1.5c-.75-.38-1.5-.26-2 .5a13.9 13.9 0 0 1-3.64-3.64c-.76-.49-.64-1.24-.26-2 .41-.53.58-1.07.2-1.85a9.3 9.3 0 0 0-1.7-2.6c-.73-.83-1.63-.83-2.2-.25a3.42 3.42 0 0 0-.79 1.1A6.76 6.76 0 0 0 3 9.7a11.9 11.9 0 0 0 5.4 7 11.23 11.23 0 0 0 4.3 1.6 3.82 3.82 0 0 0 2.6-.4 3.42 3.42 0 0 0 1.1-.79c.58-.57.58-1.47-.25-2.2z"/></svg>
+        </div>
+        <h3>WhatsApp</h3>
+        <span class="contact-detail">{PHONE_DISPLAY}</span>
+        <span class="cta-link">{text.whatsappLabel} &rarr;</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 5rem 0;
+    background-color: var(--gray-50); /* Fondo suave */
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .contact-header {
+    margin-bottom: 3rem;
+  }
+
+  .contact-header h2 {
+    font-size: 2.5rem;
+    color: var(--foreground);
+    margin-bottom: 1rem;
+  }
+
+  .contact-header p {
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    max-width: 600px;
+    margin: 0 auto 1.5rem auto;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Grid de tarjetas */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* Estilo de las tarjetas */
+  .contact-card {
+    background-color: white;
+    padding: 3rem 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: var(--primary-200);
+  }
+
+  .icon-wrapper {
+    background-color: var(--gray-100);
+    color: var(--primary);
+    padding: 1rem;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .contact-card:hover .icon-wrapper {
+    background-color: var(--primary);
+    color: white;
+  }
+
+  .contact-card h3 {
+    font-size: 1.5rem;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-detail {
+    font-size: 1.1rem;
+    color: var(--gray-600);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .cta-link {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .contact-card {
+      padding: 2rem;
+    }
+  }
+</style>

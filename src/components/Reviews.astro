@@ -1,0 +1,304 @@
+---
+/* src/components/Reviews.astro */
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    title: "Lo que dicen mis alumnos",
+    reviews: [
+      { name: "Mireia M.", text: "Paulin es una profesora creativa y paciente. Se nota que le encanta enseñar y lo hace muy bien. Los meses que llevo estudiando con ella me han ayudado a perder el miedo a hablar chino, consolidar mi base y entender mejor la gramática china gracias a la excelente estructura de sus clases. También ha reforzado el nuevo material que hemos ido aprendiendo a través de sus ejercicios de repaso. Siempre está dispuesta a ayudar y aclarar cualquier duda que surja. Estoy muy contenta con ella." },
+      { name: "Carlos R.", text: "Las clases de inglés para mi hijo han sido un éxito. Ha mejorado sus notas en el colegio notablemente." },
+      { name: "Li Wei", text: "Paulin es excelente. Me ayudó a preparar mi presentación de negocios en español. Muy profesional." },
+      { name: "Ana P.", text: "Me encanta que las clases sean tan dinámicas. Se nota que tiene más de 20 años de experiencia." }
+    ]
+  },
+  ca: {
+    title: "El que diuen els meus alumnes",
+    reviews: [
+      { name: "Mireia M.", text: "Paulin es una profesora creativa y paciente. Se nota que le encanta enseñar y lo hace muy bien. Los meses que llevo estudiando con ella me han ayudado a perder el miedo a hablar chino, consolidar mi base y entender mejor la gramática china gracias a la excelente estructura de sus clases. También ha reforzado el nuevo material que hemos ido aprendiendo a través de sus ejercicios de repaso. Siempre está dispuesta a ayudar y aclarar cualquier duda que surja. Estoy muy contenta con ella." },
+      { name: "Carlos R.", text: "Les classes d'anglès per al meu fill han estat un èxit. Ha millorat les seves notes a l'escola notablement." },
+      { name: "Li Wei", text: "Paulin és excel·lent. Em va ajudar a preparar la meva presentació de negocis en espanyol. Molt professional." },
+      { name: "Ana P.", text: "M'encanta que les classes siguin tan dinàmiques. Es nota que té més de 20 anys d'experiència." }
+    ]
+  },
+  en: {
+    title: "What my students say",
+    reviews: [
+    { name: "Mireia M.", text: "Paulin is a creative and patient teacher. It's clear she loves teaching and she does it very well. The months I've spent studying with her have helped me overcome my fear of speaking Chinese, solidify my foundation, and better understand Chinese grammar thanks to the excellent structure of her classes. She's also reinforced the new material we've been learning through her review exercises. She's always willing to help and clarify any doubts that arise. I'm very happy with her." },
+      { name: "Carlos R.", text: "English classes for my son have been a success. He has improved his grades at school significantly." },
+      { name: "Li Wei", text: "Paulin is excellent. She helped me prepare my business presentation in Spanish. Very professional." },
+      { name: "Ana P.", text: "I love that the classes are so dynamic. You can tell she has over 20 years of experience." }
+    ]
+  },
+  zh: {
+    title: "学员评价",
+    reviews: [
+     { name: "Mireia M.", text: "Paulin es una profesora creativa y paciente. Se nota que le encanta enseñar y lo hace muy bien. Los meses que llevo estudiando con ella me han ayudado a perder el miedo a hablar chino, consolidar mi base y entender mejor la gramática china gracias a la excelente estructura de sus clases. También ha reforzado el nuevo material que hemos ido aprendiendo a través de sus ejercicios de repaso. Siempre está dispuesta a ayudar y aclarar cualquier duda que surja. Estoy muy contento/a con ella." },
+      { name: "Carlos R.", text: "我儿子的英语课非常成功。他在学校的成绩有了显著提高。" },
+      { name: "Li Wei", text: "Paulin 非常棒。她帮我准备了西班牙语的商务演示。非常专业。" },
+      { name: "Ana P.", text: "我很喜欢这样生动的课程。看得出她有20多年的教学经验。" }
+    ]
+  }
+};
+
+const text = t[lang] || t.es;
+---
+
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <h2 class="section-title">{text.title}</h2>
+    <div class="divider-line"></div>
+
+    <div class="carousel-viewport">
+      
+      <button class="arrow prev" aria-label="Previous review">❮</button>
+
+      <div class="carousel-track" id="track">
+        {text.reviews.map((review) => (
+          <div class="review-card">
+            <div class="card-content">
+              <div class="quote-icon">“</div>
+              <p class="review-text">{review.text}</p>
+              <h4 class="review-author">{review.name}</h4>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button class="arrow next" aria-label="Next review">❯</button>
+      
+      <div class="carousel-indicators" id="indicators">
+        {text.reviews.map((_, index) => (
+          <button class={`indicator ${index === 0 ? 'active' : ''}`} data-index={index} aria-label={`Review ${index + 1}`}></button>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .reviews-section {
+    padding: 5rem 0;
+    background-color: var(--background);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-200);
+    margin: 0 auto 3rem auto;
+    border-radius: 2px;
+  }
+
+  /* --- Estilos del Carrusel --- */
+  .carousel-viewport {
+    overflow: hidden;
+    position: relative; /* Necesario para posicionar las flechas */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px; /* Espacio para que las flechas no toquen el borde exacto */
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+  }
+
+  .review-card {
+    min-width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
+  .card-content {
+    background-color: var(--gray-50);
+    border: 1px solid var(--border);
+    padding: 2.5rem 3rem; /* Más padding lateral para que no choque con flechas en móvil */
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .quote-icon {
+    font-size: 4rem;
+    color: var(--primary-200);
+    line-height: 1;
+    font-family: serif;
+    margin-bottom: -1rem;
+  }
+
+  .review-text {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  .review-author {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: 0.5rem;
+  }
+
+  .stars {
+    color: #FFD700;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+
+  /* --- Flechas de Navegación --- */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7); /* Fondo semitransparente */
+    color: var(--primary);
+    border: 1px solid var(--border);
+    font-size: 1.5rem;
+    padding: 0.5rem 0.8rem;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    user-select: none;
+  }
+
+  .arrow:hover {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .arrow.prev { left: 0; }
+  .arrow.next { right: 0; }
+
+  /* Indicadores (puntitos) */
+  .carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--gray-300);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .indicator.active {
+    background-color: var(--primary);
+  }
+
+  /* Ajuste móvil para flechas */
+  @media (max-width: 768px) {
+    .arrow {
+      font-size: 1.2rem;
+      padding: 0.4rem 0.6rem;
+      background-color: rgba(255, 255, 255, 0.9); /* Más opaco en móvil para contraste */
+    }
+    .card-content {
+        padding: 2rem 1.5rem; /* Reducir padding interno en móvil */
+    }
+    .carousel-viewport {
+        padding: 0; /* Quitar padding externo en móvil */
+    }
+    .arrow.prev { left: 5px; }
+    .arrow.next { right: 5px; }
+  }
+</style>
+
+<script>
+  // Lógica del Carrusel (Vanilla JS)
+  const track = document.getElementById('track');
+  const indicators = document.querySelectorAll('.indicator');
+  const prevBtn = document.querySelector('.arrow.prev');
+  const nextBtn = document.querySelector('.arrow.next');
+  
+  let currentIndex = 0;
+  const totalSlides = indicators.length;
+  const INTERVAL_TIME = 54000; // 54 segundos
+
+  // Función principal para mover el carrusel
+  function moveToSlide(index) {
+    if (track) {
+        track.style.transform = `translateX(-${index * 100}%)`;
+    }
+    
+    // Actualizar puntitos
+    indicators.forEach((ind, i) => {
+      if (i === index) ind.classList.add('active');
+      else ind.classList.remove('active');
+    });
+
+    currentIndex = index;
+  }
+
+  // Funciones de dirección
+  function nextSlide() {
+    let nextIndex = currentIndex + 1;
+    if (nextIndex >= totalSlides) nextIndex = 0;
+    moveToSlide(nextIndex);
+  }
+
+  function prevSlide() {
+    let prevIndex = currentIndex - 1;
+    if (prevIndex < 0) prevIndex = totalSlides - 1;
+    moveToSlide(prevIndex);
+  }
+
+  // --- Temporizador Automático y Reinicio ---
+  let slideInterval = setInterval(nextSlide, INTERVAL_TIME);
+
+  function resetInterval() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(nextSlide, INTERVAL_TIME);
+  }
+
+  // --- Event Listeners ---
+
+  // Flecha Siguiente
+  nextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetInterval();
+  });
+
+  // Flecha Anterior
+  prevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetInterval();
+  });
+
+  // Puntitos
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => {
+      moveToSlide(index);
+      resetInterval();
+    });
+  });
+</script>
