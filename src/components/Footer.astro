@@ -1,38 +1,101 @@
 ---
 /* src/components/Footer.astro */
 const { lang } = Astro.props;
-const year = new Date().getFullYear(); // Año automático
+const year = new Date().getFullYear();
+
+// 🔴 PEGA AQUÍ TU ENLACE DE GOOGLE MAPS (El del área de servicio)
+const GOOGLE_MAPS_URL = "https://www.google.com/maps/place/Vilafranca+del+Penedès"; 
 
 const t = {
-  es: "Todos los derechos reservados.",
-  ca: "Tots els drets reservats.",
-  en: "All rights reserved.",
-  zh: "保留所有权利。"
+  es: {
+    rights: "Todos los derechos reservados.",
+    location: "Vilafranca del Penedès & Online"
+  },
+  ca: {
+    rights: "Tots els drets reservats.",
+    location: "Vilafranca del Penedès & Online"
+  },
+  en: {
+    rights: "All rights reserved.",
+    location: "Based in Vilafranca del Penedès & Online"
+  },
+  zh: {
+    rights: "保留所有权利。",
+    location: "位于 Vilafranca del Penedès & 在线"
+  }
 };
 
-const rightsText = t[lang] || t.es;
+const text = t[lang] || t.es;
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <p>Po Ying &copy; {year}. {rightsText}</p>
+    
+    <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" class="location-link">
+      <span class="icon">📍</span> {text.location}
+    </a>
+
+    <p class="copyright">Po Ying &copy; {year}. {text.rights}</p>
+    
+    <div class="legal-links">
+       </div>
+
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding: 2rem 0;
+    padding: 3rem 0;
     text-align: center;
     background-color: var(--background);
     border-top: 1px solid var(--border);
     color: var(--muted-foreground);
     font-size: 0.9rem;
-    margin-top: auto; /* Empuja el footer al fondo si hay poco contenido */
+    margin-top: auto;
+
+    a {
+      color: var(--muted-foreground);
+    }
   }
 
   .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* Estilo del enlace de ubicación */
+  .location-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--foreground);
+    font-weight: 500;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 50px; /* Forma de píldora */
+    transition: all 0.2s ease;
+    background-color: white;
+  }
+
+  .location-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: var(--gray-50);
+    transform: translateY(-2px);
+  }
+
+  .icon {
+    font-size: 1.1rem;
+  }
+
+  .copyright {
+    opacity: 0.8;
+    font-size: 0.85rem;
   }
 </style>

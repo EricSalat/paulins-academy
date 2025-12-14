@@ -4,10 +4,10 @@ const { lang } = Astro.props;
 
 const t = {
   en: {
-    mainHeading: "Learn to Speak, Pass Exams, and Practice Anytime",
+    mainHeading: "Learn to Speak, pass exams, and practice anytime",
     intro: "My teaching focuses on real-life daily interaction, so after lessons, students can truly speak and use the language. I also offer exam preparation with a unique methodology, helping students pass exams in a short time. With full offline support—including language practice via WhatsApp, audio responses, and writing correction—learning doesn’t stop in class.",
-    locationsTitle: "Service Area:",
-    locations: ["Online", "Barcelona", "Penedès Area", "Vilanova", "Sitges"],
+    locationsTitle: "I teach:",
+    locations: ["Online", "Vilafranca del Penedès", "Barcelona", "Vilanova", "Sitges", "Penedès Area"],
     
     sectionEnglish: "English Training",
     englishCards: [
@@ -26,20 +26,7 @@ const t = {
           "Focus on professional communication, presentations, and workplace fluency."
         ]
       },
-      {
-        title: "Speaking Training",
-        items: [
-          "Personalized sessions with instant feedback on mistakes.",
-          "Tailor-made program to improve fluency rapidly and see fast results."
-        ]
-      },
-      {
-        title: "Reading & Writing",
-        items: [
-          "Academic/Professional comprehension and composition.",
-          "Comparisons with mother tongue included. Process is fun, flexible, and creative."
-        ]
-      }
+     
     ],
 
     sectionChinese: "Chinese Learning",
@@ -86,13 +73,14 @@ const t = {
   es: {
     mainHeading: "Aprende a Hablar, Aprueba Exámenes y Practica Siempre",
     intro: "Mi enseñanza se centra en la interacción real diaria, para que los alumnos puedan hablar y usar el idioma de verdad. Ofrezco preparación de exámenes con una metodología única y soporte offline completo (WhatsApp, audios, correcciones), para que el aprendizaje no termine en clase.",
-    locationsTitle: "Zona de Servicio:",
+    locationsTitle: "Doy clases en:",
     locations: ["Online", "Barcelona", "Zona Penedès", "Vilanova", "Sitges"],
     
-    sectionEnglish: "Formación en Inglés",
+    sectionEnglish: "Clases de Inglés",
+    englishIntro: "Lorem ipsum  - Clases de Inglés.... what I offer ...",
     englishCards: [
       {
-        title: "Preparación de Exámenes",
+        title: "Para estudiantes",
         items: [
           "<strong>Cambridge & IELTS:</strong> Apoyo B2-C1. Entrenamiento intensivo y estrategias para aprobar rápido.",
           "<strong>España (Bachillerato y Selectividad):</strong> Enfoque basado en investigación para mejorar significativamente en poco tiempo.",
@@ -100,59 +88,35 @@ const t = {
         ]
       },
       {
-        title: "Inglés de Negocios",
+        title: "Para negocios",
         items: [
           "A medida para industrias especializadas (Comercio, Medicina, Ventas).",
           "Foco en comunicación profesional, presentaciones y fluidez laboral."
         ]
-      },
-      {
-        title: "Entrenamiento de Speaking",
-        items: [
-          "Sesiones personalizadas con feedback instantáneo.",
-          "Programa a medida para mejorar la fluidez y ver resultados rápidos."
-        ]
-      },
-      {
-        title: "Lectura y Escritura",
-        items: [
-          "Comprensión y composición académica/profesional.",
-          "Comparaciones con la lengua materna. Proceso divertido y creativo."
-        ]
       }
+      
+      
     ],
 
-    sectionChinese: "Aprendizaje de Chino",
-    chineseIntro: "Enseñanza del idioma y cultura desde una perspectiva occidental. Información práctica para vivir y viajar por China.",
+    sectionChinese: "Aprende Chino",
+    chineseIntro: "Enseño el idioma y cultura desde una perspectiva occidental. Formación práctica para viajar y vivir en China.",
     chineseCards: [
       {
         title: "Preparación Examen HKDSE",
         items: [
-          "Todos los niveles: Principiante a Avanzado.",
+          "Todos los niveles: de principiante a avanzado.",
           "Uso de exámenes anteriores y habilidades únicas.",
-          "Entrenamiento offline para el componente oral."
+          "Entrenamiento para tener conversaciones fluidas"
         ]
       },
       {
-        title: "Chino de Negocios",
+        title: "Chino para negocios",
         items: [
-          "Habilidades profesionales y etiqueta laboral.",
+          "Comunicación básica profesional y etiqueta laboral.",
           "Guía cultural para navegar entornos de trabajo chinos."
         ]
       },
-      {
-        title: "Habilidades de Speaking",
-        items: [
-          "Lecciones prácticas, flexibles y agradables para la fluidez conversacional."
-        ]
-      },
-      {
-        title: "Lectura y Escritura",
-        items: [
-          "Habilidades académicas y prácticas para la vida diaria.",
-          "Metodología propia para aprender caracteres de forma eficiente."
-        ]
-      }
+
     ],
 
     kidsTitle: "¡Para Niños! Idiomas con Piano, Arte y Juegos",
@@ -166,7 +130,7 @@ const t = {
   ca: {
     mainHeading: "Aprèn a Parlar, Aprova Exàmens i Practica Sempre",
     intro: "El meu ensenyament es centra en la interacció real diària. Ofereixo preparació d'exàmens amb una metodologia única i suport offline complet (WhatsApp, àudios, correccions), perquè l'aprenentatge no s'acabi a classe.",
-    locationsTitle: "Zona de Servei:",
+    locationsTitle: "Faig classes a:",
     locations: ["Online", "Barcelona", "Zona Penedès", "Vilanova", "Sitges"],
     
     sectionEnglish: "Formació en Anglès",
@@ -186,20 +150,6 @@ const t = {
           "Focus en comunicació professional i fluïdesa laboral."
         ]
       },
-      {
-        title: "Entrenament de Speaking",
-        items: [
-          "Sessions personalitzades amb feedback instantani.",
-          "Programa a mida per millorar la fluïdesa i veure resultats ràpids."
-        ]
-      },
-      {
-        title: "Lectura i Escriptura",
-        items: [
-          "Comprensió i composició acadèmica/professional.",
-          "Comparacions amb la llengua materna. Procés divertit i creatiu."
-        ]
-      }
     ],
 
     sectionChinese: "Aprenentatge de Xinès",
@@ -266,20 +216,6 @@ const t = {
           "专注于职场沟通、演讲和流利度。"
         ]
       },
-      {
-        title: "口语训练",
-        items: [
-          "个性化课程，即时纠正错误。",
-          "量身定制的计划，快速提高流利度。"
-        ]
-      },
-      {
-        title: "阅读与写作",
-        items: [
-          "学术和职业理解与写作。",
-          "包含与母语的对比教学。过程有趣且富有创意。"
-        ]
-      }
     ],
 
     sectionChinese: "中文教学",
@@ -300,19 +236,6 @@ const t = {
           "中国工作环境的文化指导。"
         ]
       },
-      {
-        title: "口语技能",
-        items: [
-          "实用、灵活且愉快的会话流利度课程。"
-        ]
-      },
-      {
-        title: "阅读与写作",
-        items: [
-          "日常生活和旅行的学术及实用技能。",
-          "自创的高效识字方法。"
-        ]
-      }
     ],
 
     kidsTitle: "少儿课程！钢琴/手工/游戏学语言",
@@ -348,6 +271,8 @@ const text = t[lang] || t.es;
 
     <div class="language-block">
       <h3 class="lang-title text-english">🇬🇧 {text.sectionEnglish}</h3>
+      <p class="block-intro">{text.englishIntro}</p>
+
       <div class="cards-grid">
         {text.englishCards.map(card => (
           <div class="service-card">
@@ -480,6 +405,11 @@ const text = t[lang] || t.es;
     font-size: 2rem;
     margin-bottom: 1rem;
     color: var(--foreground);
+  }
+
+  .lang-description {
+    font-size: 18px;
+    padding-bottom:20px;
   }
   
   /* Colores para títulos */
